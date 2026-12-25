@@ -7,7 +7,7 @@ This file provides guidance to agents when working with code in this repository.
 This repository contains a GitHub Action that runs the Oz Agent.
 
 - **Type**: Node.js action (targeting `node24` runtime).
-- **Entry Point**: `src/index.js`.
+- **Entry Point**: `src/index.ts`.
 - **Distribution**: The code is bundled using Rollup into `dist/index.js`.
 - **Logic**:
 - 1.  Parses inputs from `action.yml`.
@@ -26,13 +26,13 @@ This repository contains a GitHub Action that runs the Oz Agent.
 - **Lint and Format**:
   - `npm run lint` to run ESLint over the repo.
   - `npm run format:check` / `npm run format:write` to check or apply Prettier formatting.
-- **Generate Scenario Workflows**: `npm run build:workflows`
+- **Generate Scenario Workflows**: `npm run gen-workflows`
   - Reads the full example workflows in `examples/` and generates:
     - Scenario-specific reusable workflows in `.github/workflows/` (for `workflow_call`
       consumption).
     - Lightweight consumer templates in `consumer-workflows/` that call those reusable workflows.
   - Do **not** edit files under `.github/workflows/` or `consumer-workflows/` directly; edit the
-    corresponding file in `examples/` and re-run `npm run build:workflows` instead.
+    corresponding file in `examples/` and re-run `npm run gen-workflows` instead.
 
 ## Testing
 
@@ -42,4 +42,4 @@ To test locally, use the `act` command:
 act --container-architecture linux/amd64 -j run_oz_test -s WARP_API_KEY
 ```
 
-This runs the e2e test workflow in `./.github/workflows/test_e2e.yaml`.
+This runs the e2e test workflow in `./.github/workflows/test_e2e.yml`.
